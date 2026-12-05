@@ -14,6 +14,7 @@ function App() {
             avatar={student.avatar}
             gpa={student.gpa}
             major={student.major}
+            courses={student.courses}
           />
         ))}
       </div>

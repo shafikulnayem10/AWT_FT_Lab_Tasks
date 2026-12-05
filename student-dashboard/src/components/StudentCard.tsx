@@ -1,8 +1,9 @@
+import CourseTag from "./CourseTag";
 import type { Student } from "../types/student";
 
-type StudentCardProps = Omit<Student, "courses">;
+const tagColors = ["#2563eb", "#059669", "#d97706", "#7c3aed"];
 
-function StudentCard({ name, id, avatar, gpa, major }: StudentCardProps) {
+function StudentCard({ name, id, avatar, gpa, major, courses }: Student) {
   return (
     <div className="student-card">
       <img src={avatar} alt={name} className="avatar" />
@@ -10,6 +11,16 @@ function StudentCard({ name, id, avatar, gpa, major }: StudentCardProps) {
       <p>ID: {id}</p>
       <p>Major: {major}</p>
       <p>GPA: {gpa}</p>
+
+      <div className="course-list">
+        {courses.map((course, index) => (
+          <CourseTag
+            key={course}
+            courseName={course}
+            color={tagColors[index % tagColors.length]}
+          />
+        ))}
+      </div>
     </div>
   );
 }
