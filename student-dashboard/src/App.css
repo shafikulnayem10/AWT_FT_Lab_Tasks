@@ -46,3 +46,22 @@ body {
   padding: 4px 10px;
   border-radius: 999px;
 }
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-badge {
+  display: inline-flex;
+  gap: 6px;
+  background: #e0e7ff;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.stat-value {
+  font-weight: 700;
+}
