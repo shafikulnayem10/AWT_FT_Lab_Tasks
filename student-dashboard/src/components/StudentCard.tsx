@@ -1,6 +1,7 @@
+import PropTypes from "prop-types";
 import CourseTag from "./CourseTag";
-import type { Student } from "../types/student";
 import StatBadge from "./StatBadge";
+import type { Student } from "../types/student";
 
 const tagColors = ["#2563eb", "#059669", "#d97706", "#7c3aed"];
 
@@ -25,5 +26,14 @@ function StudentCard({ name, id, avatar, gpa, major, courses }: Student) {
     </div>
   );
 }
+
+StudentCard.propTypes = {
+  id: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  avatar: PropTypes.string.isRequired,
+  gpa: PropTypes.number.isRequired,
+  major: PropTypes.string.isRequired,
+  courses: PropTypes.arrayOf(PropTypes.string).isRequired,
+};
 
 export default StudentCard;

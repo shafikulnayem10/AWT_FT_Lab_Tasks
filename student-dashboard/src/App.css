@@ -1,26 +1,69 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #f4f6fb;
-  color: #1f2937;
+  font-size: var(--font-size-base);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
+
+
+.dashboard-header {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-lg) var(--space-lg) 0;
+}
+
+.header-top h1 {
+  margin: 0;
+  font-size: var(--font-size-title);
+}
+
+.header-top p {
+  margin: var(--space-sm) 0 var(--space-md);
+  opacity: 0.9;
+}
+
+.nav-bar {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-bar a {
+  color: white;
+  text-decoration: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.nav-bar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 
 .container {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 24px;
+  padding: var(--space-lg);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  gap: var(--space-md);
 }
 
+
 .student-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -31,33 +74,28 @@ body {
   border-radius: 50%;
 }
 
+
 .course-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 
 .course-tag {
   color: white;
-  font-size: 0.75rem;
+  font-size: var(--font-size-small);
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
 }
 
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
 
 .stat-badge {
   display: inline-flex;
   gap: 6px;
-  background: #e0e7ff;
+  background: var(--color-badge-bg);
   padding: 6px 12px;
   border-radius: 8px;
 }
