@@ -1,31 +1,31 @@
-import { useState } from "react";
+import { useContext } from "react";
 import PropTypes from "prop-types";
-import { FaStar, FaRegStar } from "react-icons/fa";
+import { FaStar, FaRegStar, FaTrash } from "react-icons/fa";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
+import { StudentContext } from "../context/StudentContext";
 import type { Student } from "../types/student";
 
 const colors = ["#2563eb", "#059669", "#d97706", "#7c3aed"];
 
-interface Props extends Student {
-  initialFavorite: boolean;
-  onToggleFavorite: (id: string) => void;
-}
-
-function StudentCard(props: Props) {
-  const { id, name, avatar, gpa, major, courses } = props;
-  const [fav, setFav] = useState(props.initialFavorite);
-
-  function handleClick() {
-    setFav(!fav);
-    props.onToggleFavorite(id);
-  }
+function StudentCard({ id, name, avatar, gpa, major, courses }: Student) {
+  const { favoriteIds, toggleFavorite, removeStudent } =
+    useContext(StudentContext);
+  const fav = favoriteIds.includes(id);
 
   return (
     <div className="student-card">
       <button
+        className="remove-btn"
+        onClick={() => removeStudent(id)}
+        title="Remove student"
+      >
+        <FaTrash />
+      </button>
+
+      <button
         className={fav ? "favorite-btn active" : "favorite-btn"}
-        onClick={handleClick}
+        onClick={() => toggleFavorite(id)}
         title={fav ? "Remove from favorites" : "Add to favorites"}
       >
         {fav ? <FaStar /> : <FaRegStar />}
@@ -57,8 +57,6 @@ StudentCard.propTypes = {
   gpa: PropTypes.number.isRequired,
   major: PropTypes.string.isRequired,
   courses: PropTypes.arrayOf(PropTypes.string).isRequired,
-  initialFavorite: PropTypes.bool.isRequired,
-  onToggleFavorite: PropTypes.func.isRequired,
 };
 
 export default StudentCard;

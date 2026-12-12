@@ -1,11 +1,6 @@
-import PropTypes from "prop-types";
-
-export type SortOption = "default" | "name" | "gpa";
-
-interface Props {
-  sortBy: SortOption;
-  onSortChange: (option: SortOption) => void;
-}
+import { useContext } from "react";
+import { StudentContext } from "../context/StudentContext";
+import type { SortOption } from "../context/StudentContext";
 
 const options: { value: SortOption; label: string }[] = [
   { value: "default", label: "Default" },
@@ -13,7 +8,9 @@ const options: { value: SortOption; label: string }[] = [
   { value: "gpa", label: "GPA (High to Low)" },
 ];
 
-function SortControls({ sortBy, onSortChange }: Props) {
+function SortControls() {
+  const { sortBy, setSortBy } = useContext(StudentContext);
+
   return (
     <div className="sort-controls">
       <span>Sort by:</span>
@@ -21,7 +18,7 @@ function SortControls({ sortBy, onSortChange }: Props) {
         <button
           key={option.value}
           className={sortBy === option.value ? "sort-btn active" : "sort-btn"}
-          onClick={() => onSortChange(option.value)}
+          onClick={() => setSortBy(option.value)}
         >
           {option.label}
         </button>
@@ -29,10 +26,5 @@ function SortControls({ sortBy, onSortChange }: Props) {
     </div>
   );
 }
-
-SortControls.propTypes = {
-  sortBy: PropTypes.oneOf(["default", "name", "gpa"]).isRequired,
-  onSortChange: PropTypes.func.isRequired,
-};
 
 export default SortControls;

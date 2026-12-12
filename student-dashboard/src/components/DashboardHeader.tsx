@@ -1,5 +1,8 @@
+import { useContext } from "react";
 import PropTypes from "prop-types";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaMoon, FaSun } from "react-icons/fa";
+import { ThemeContext } from "../context/ThemeContext";
+import { StudentContext } from "../context/StudentContext";
 
 interface NavItem {
   label: string;
@@ -10,10 +13,12 @@ interface Props {
   title: string;
   tagline: string;
   navItems: NavItem[];
-  favoriteCount: number;
 }
 
-function DashboardHeader({ title, tagline, navItems, favoriteCount }: Props) {
+function DashboardHeader({ title, tagline, navItems }: Props) {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { favoriteIds } = useContext(StudentContext);
+
   return (
     <header className="dashboard-header">
       <div className="header-top">
@@ -21,9 +26,17 @@ function DashboardHeader({ title, tagline, navItems, favoriteCount }: Props) {
           <h1>{title}</h1>
           <p>{tagline}</p>
         </div>
-        <div className="favorite-count">
-          <FaStar />
-          <span>Favorites: {favoriteCount}</span>
+
+        <div className="header-actions">
+          <div className="favorite-count">
+            <FaStar />
+            <span>Favorites: {favoriteIds.length}</span>
+          </div>
+
+          <button className="theme-toggle" onClick={toggleTheme}>
+            {theme === "light" ? <FaMoon /> : <FaSun />}
+            <span>{theme === "light" ? "Dark" : "Light"}</span>
+          </button>
         </div>
       </div>
 
@@ -42,7 +55,6 @@ DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
   navItems: PropTypes.array.isRequired,
-  favoriteCount: PropTypes.number.isRequired,
 };
 
 export default DashboardHeader;

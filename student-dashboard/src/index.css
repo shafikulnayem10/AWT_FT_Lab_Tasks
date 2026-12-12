@@ -5,8 +5,10 @@
   --color-surface: #ffffff;
   --color-text: #1f2937;
   --color-badge-bg: #e0e7ff;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
 
-  
+ 
   --font-size-small: 0.75rem;
   --font-size-base: 1rem;
   --font-size-title: 2rem;
@@ -18,4 +20,21 @@
 
   
   --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #e5e7eb;
+  --color-badge-bg: #334155;
+}
+
+body,
+.student-card,
+.student-form,
+.field input,
+.search-bar,
+.sort-btn,
+.stat-badge {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
