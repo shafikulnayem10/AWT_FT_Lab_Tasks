@@ -1,22 +1,30 @@
 import PropTypes from "prop-types";
+import { FaStar } from "react-icons/fa";
 
 interface NavItem {
   label: string;
   href: string;
 }
 
-interface DashboardHeaderProps {
+interface Props {
   title: string;
   tagline: string;
   navItems: NavItem[];
+  favoriteCount: number;
 }
 
-function DashboardHeader({ title, tagline, navItems }: DashboardHeaderProps) {
+function DashboardHeader({ title, tagline, navItems, favoriteCount }: Props) {
   return (
     <header className="dashboard-header">
       <div className="header-top">
-        <h1>{title}</h1>
-        <p>{tagline}</p>
+        <div>
+          <h1>{title}</h1>
+          <p>{tagline}</p>
+        </div>
+        <div className="favorite-count">
+          <FaStar />
+          <span>Favorites: {favoriteCount}</span>
+        </div>
       </div>
 
       <nav className="nav-bar">
@@ -33,12 +41,8 @@ function DashboardHeader({ title, tagline, navItems }: DashboardHeaderProps) {
 DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
-  navItems: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      href: PropTypes.string.isRequired,
-    })
-  ).isRequired,
+  navItems: PropTypes.array.isRequired,
+  favoriteCount: PropTypes.number.isRequired,
 };
 
 export default DashboardHeader;
